@@ -32,10 +32,11 @@ def predict_clip(data_path, checkpoint_path, split="test", index=0, mask=(1, 1, 
                     if feature.ndim == 2:
                         attention_key = f"{modality}_attention_mask"
                         attention = external[attention_key][None] if attention_key in external else None
-                        feature, _ = _pool_modality(feature[None], attention_mask=attention)
+                        feature, _ = _pool_modality(feature[None], attention_mask=attention,
+                                                    half_means=bool(data.get("half_means", False)))
                         feature = feature[0]
                     if feature.shape != (dimension,) or not np.isfinite(feature).all():
-                        raise ValueError(f"{modality} must be finite with shape ({dimension},) or (time,{dimension})")
+                        raise ValueError(f"{modality} must produce {dimension} finite pooled features")
                     feature = (feature - data[f"norm_{modality}_mean"]) / data[f"norm_{modality}_std"]
                 batch[modality] = torch.from_numpy(feature[None].astype(np.float32))
         result["input"] = str(Path(features_path))

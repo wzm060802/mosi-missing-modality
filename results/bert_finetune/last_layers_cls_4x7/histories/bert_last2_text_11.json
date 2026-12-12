@@ -1,0 +1,152 @@
+[
+  {
+    "epoch": 1,
+    "train_mae": 1.1996819488356048,
+    "valid_complete_mae": 1.1716936403604867,
+    "valid_complete_pearson": 0.5920846386111338
+  },
+  {
+    "epoch": 2,
+    "train_mae": 0.9107254589922331,
+    "valid_complete_mae": 1.0080639029726972,
+    "valid_complete_pearson": 0.665846397445891
+  },
+  {
+    "epoch": 3,
+    "train_mae": 0.8008423048387807,
+    "valid_complete_mae": 0.894905102833715,
+    "valid_complete_pearson": 0.7252246134727667
+  },
+  {
+    "epoch": 4,
+    "train_mae": 0.7364755270080031,
+    "valid_complete_mae": 0.9087637619046275,
+    "valid_complete_pearson": 0.7219323262092543
+  },
+  {
+    "epoch": 5,
+    "train_mae": 0.6828091972249319,
+    "valid_complete_mae": 0.8790662077267748,
+    "valid_complete_pearson": 0.7414592461581182
+  },
+  {
+    "epoch": 6,
+    "train_mae": 0.6537692683786618,
+    "valid_complete_mae": 0.8881591504488514,
+    "valid_complete_pearson": 0.7345685542048277
+  },
+  {
+    "epoch": 7,
+    "train_mae": 0.6258158757122135,
+    "valid_complete_mae": 0.8999813118437102,
+    "valid_complete_pearson": 0.720761469138084
+  },
+  {
+    "epoch": 8,
+    "train_mae": 0.571763516563307,
+    "valid_complete_mae": 0.8672074984075852,
+    "valid_complete_pearson": 0.7365359696293176
+  },
+  {
+    "epoch": 9,
+    "train_mae": 0.5573210920964446,
+    "valid_complete_mae": 0.8654394527189596,
+    "valid_complete_pearson": 0.7376645968253294
+  },
+  {
+    "epoch": 10,
+    "train_mae": 0.5197825111866554,
+    "valid_complete_mae": 0.8844442901295085,
+    "valid_complete_pearson": 0.7265178916808667
+  },
+  {
+    "epoch": 11,
+    "train_mae": 0.49856374962864636,
+    "valid_complete_mae": 0.8866521466165521,
+    "valid_complete_pearson": 0.7236982535519736
+  },
+  {
+    "epoch": 12,
+    "train_mae": 0.48719077566609575,
+    "valid_complete_mae": 0.8704869385003458,
+    "valid_complete_pearson": 0.7310710642027115
+  },
+  {
+    "epoch": 13,
+    "train_mae": 0.4653299928547066,
+    "valid_complete_mae": 0.8629694863438085,
+    "valid_complete_pearson": 0.7182851770173072
+  },
+  {
+    "epoch": 14,
+    "train_mae": 0.45470411810919503,
+    "valid_complete_mae": 0.8418065951283061,
+    "valid_complete_pearson": 0.7411090327389382
+  },
+  {
+    "epoch": 15,
+    "train_mae": 0.43504017568265907,
+    "valid_complete_mae": 0.8431592638722283,
+    "valid_complete_pearson": 0.7401424611697166
+  },
+  {
+    "epoch": 16,
+    "train_mae": 0.4177296056740009,
+    "valid_complete_mae": 0.8441097313623599,
+    "valid_complete_pearson": 0.7379146669318802
+  },
+  {
+    "epoch": 17,
+    "train_mae": 0.3919753890449756,
+    "valid_complete_mae": 0.8404598845388561,
+    "valid_complete_pearson": 0.7417228292822685
+  },
+  {
+    "epoch": 18,
+    "train_mae": 0.4064108716828801,
+    "valid_complete_mae": 0.8334491239193681,
+    "valid_complete_pearson": 0.742622533699617
+  },
+  {
+    "epoch": 19,
+    "train_mae": 0.3752786317764784,
+    "valid_complete_mae": 0.8287982721792688,
+    "valid_complete_pearson": 0.7448099449623881
+  },
+  {
+    "epoch": 20,
+    "train_mae": 0.3710799419039692,
+    "valid_complete_mae": 0.8388852370113915,
+    "valid_complete_pearson": 0.7397570559956345
+  },
+  {
+    "epoch": 21,
+    "train_mae": 0.3630511780904832,
+    "valid_complete_mae": 0.8288102003554589,
+    "valid_complete_pearson": 0.7451928186231862
+  },
+  {
+    "epoch": 22,
+    "train_mae": 0.35267910601518976,
+    "valid_complete_mae": 0.8274183238421335,
+    "valid_complete_pearson": 0.7464063188963019
+  },
+  {
+    "epoch": 23,
+    "train_mae": 0.3401117312063309,
+    "valid_complete_mae": 0.82215806653959,
+    "valid_complete_pearson": 0.7505152615278992
+  },
+  {
+    "epoch": 24,
+    "train_mae": 0.331722904565364,
+    "valid_complete_mae": 0.8237600426096062,
+    "valid_complete_pearson": 0.7493738928600997
+  },
+  {
+    "epoch": 25,
+    "train_mae": 0.3182731633802812,
+    "valid_complete_mae": 0.8248695119580978,
+    "valid_complete_pearson": 0.7427429742033281
+  }
+]

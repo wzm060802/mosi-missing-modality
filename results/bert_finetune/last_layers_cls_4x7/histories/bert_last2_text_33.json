@@ -1,0 +1,152 @@
+[
+  {
+    "epoch": 1,
+    "train_mae": 1.1963860053696735,
+    "valid_complete_mae": 1.097367054416786,
+    "valid_complete_pearson": 0.5830184846913206
+  },
+  {
+    "epoch": 2,
+    "train_mae": 0.9144305539465396,
+    "valid_complete_mae": 0.9668476650954985,
+    "valid_complete_pearson": 0.6868167677962732
+  },
+  {
+    "epoch": 3,
+    "train_mae": 0.8169301328629348,
+    "valid_complete_mae": 0.9093834535629534,
+    "valid_complete_pearson": 0.7217570374316864
+  },
+  {
+    "epoch": 4,
+    "train_mae": 0.7336526991700829,
+    "valid_complete_mae": 0.893004154127628,
+    "valid_complete_pearson": 0.7265464300730332
+  },
+  {
+    "epoch": 5,
+    "train_mae": 0.69059689403323,
+    "valid_complete_mae": 0.8822451648241373,
+    "valid_complete_pearson": 0.7375942171763656
+  },
+  {
+    "epoch": 6,
+    "train_mae": 0.6621152695929893,
+    "valid_complete_mae": 0.8695737450794362,
+    "valid_complete_pearson": 0.7414869626380236
+  },
+  {
+    "epoch": 7,
+    "train_mae": 0.600594022006632,
+    "valid_complete_mae": 0.8741220008057246,
+    "valid_complete_pearson": 0.7366340364128272
+  },
+  {
+    "epoch": 8,
+    "train_mae": 0.5778130541709353,
+    "valid_complete_mae": 0.8776057990894177,
+    "valid_complete_pearson": 0.7423594441477857
+  },
+  {
+    "epoch": 9,
+    "train_mae": 0.5578353377610352,
+    "valid_complete_mae": 0.8667926673317841,
+    "valid_complete_pearson": 0.7323672878827356
+  },
+  {
+    "epoch": 10,
+    "train_mae": 0.5222871983394816,
+    "valid_complete_mae": 0.8461950852059836,
+    "valid_complete_pearson": 0.741174638459855
+  },
+  {
+    "epoch": 11,
+    "train_mae": 0.48024436942884857,
+    "valid_complete_mae": 0.8491042252410382,
+    "valid_complete_pearson": 0.7489364140785447
+  },
+  {
+    "epoch": 12,
+    "train_mae": 0.4696610449259155,
+    "valid_complete_mae": 0.8589959393487226,
+    "valid_complete_pearson": 0.7449228371326828
+  },
+  {
+    "epoch": 13,
+    "train_mae": 0.4531676063888541,
+    "valid_complete_mae": 0.8494632237684389,
+    "valid_complete_pearson": 0.7343002546150348
+  },
+  {
+    "epoch": 14,
+    "train_mae": 0.43998545431459435,
+    "valid_complete_mae": 0.8476633273601922,
+    "valid_complete_pearson": 0.7331225030273657
+  },
+  {
+    "epoch": 15,
+    "train_mae": 0.428310899092958,
+    "valid_complete_mae": 0.8600072576969406,
+    "valid_complete_pearson": 0.7441602137794193
+  },
+  {
+    "epoch": 16,
+    "train_mae": 0.4116401550275886,
+    "valid_complete_mae": 0.8427601166915425,
+    "valid_complete_pearson": 0.7397188491458574
+  },
+  {
+    "epoch": 17,
+    "train_mae": 0.39034688605047835,
+    "valid_complete_mae": 0.8409852122269799,
+    "valid_complete_pearson": 0.7425008571345306
+  },
+  {
+    "epoch": 18,
+    "train_mae": 0.38724496767992544,
+    "valid_complete_mae": 0.83716741157899,
+    "valid_complete_pearson": 0.7476667436568984
+  },
+  {
+    "epoch": 19,
+    "train_mae": 0.37243751645366724,
+    "valid_complete_mae": 0.8270263313132797,
+    "valid_complete_pearson": 0.7516700657384608
+  },
+  {
+    "epoch": 20,
+    "train_mae": 0.34947263491209424,
+    "valid_complete_mae": 0.8376770222795452,
+    "valid_complete_pearson": 0.7490827605160739
+  },
+  {
+    "epoch": 21,
+    "train_mae": 0.35819025277348693,
+    "valid_complete_mae": 0.8406332196448177,
+    "valid_complete_pearson": 0.7469855839515841
+  },
+  {
+    "epoch": 22,
+    "train_mae": 0.3386231798249242,
+    "valid_complete_mae": 0.8074564318392247,
+    "valid_complete_pearson": 0.7628124513387602
+  },
+  {
+    "epoch": 23,
+    "train_mae": 0.34755964639866466,
+    "valid_complete_mae": 0.8296104079014804,
+    "valid_complete_pearson": 0.7479530406765158
+  },
+  {
+    "epoch": 24,
+    "train_mae": 0.3252056674608189,
+    "valid_complete_mae": 0.8251239984666351,
+    "valid_complete_pearson": 0.7427034033813505
+  },
+  {
+    "epoch": 25,
+    "train_mae": 0.32136411718861707,
+    "valid_complete_mae": 0.8236091370779745,
+    "valid_complete_pearson": 0.756501599466475
+  }
+]

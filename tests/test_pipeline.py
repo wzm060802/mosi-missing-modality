@@ -135,3 +135,29 @@ def test_existing_experiment_is_preserved(experiment):
     _, prepared, output, config, _ = experiment
     with pytest.raises(FileExistsError, match="preserving existing experiment"):
         run_experiment(prepared, output, config)
+
+
+def test_first_group_selects_full_validation_and_retains_seven_test_conditions(experiment):
+    root, prepared, _, _, _ = experiment
+    output = root / "first_group_protocol"
+    names = ["text", "audio", "vision", "concat_drop", "concat", "gated", "gated_with_no_drop"]
+    config = ExperimentConfig(
+        models=names, seeds=[7], hidden_dim=12, dropout=0.5,
+        max_epochs=2, patience=2, batch_size=8, threads=1,
+        complete_training_fraction=0.5, missing_rates=[0.1, 0.3, 0.5],
+        selection_condition="complete",
+    )
+    run_experiment(prepared, output, config)
+    expected_conditions = set(make_conditions(9, config.test_mask_seed, config.missing_rates))
+    assert len(expected_conditions) == 7 and "random_0.7" not in expected_conditions
+    with np.load(output / "test_masks.npz", allow_pickle=False) as masks:
+        assert set(masks.files) == expected_conditions | {"id"}
+    for record in json.loads((output / "training.json").read_text(encoding="utf-8")):
+        history = json.loads((output / "histories" / f"{record['model']}_7.json").read_text(encoding="utf-8"))
+        selected = next(row for row in history if row["epoch"] == record["best_epoch"])
+        assert record["best_val_mae"] == pytest.approx(selected["validation_mae"]["complete"])
+    with np.load(output / "test_predictions.npz", allow_pickle=False) as predictions:
+        for model in names:
+            assert all(f"{model}__7__{condition}" in predictions for condition in expected_conditions)
+        assert not np.array_equal(predictions["concat_drop__7__complete"], predictions["concat__7__complete"])
+        assert not np.array_equal(predictions["gated__7__complete"], predictions["gated_with_no_drop__7__complete"])

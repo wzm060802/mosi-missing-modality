@@ -32,6 +32,7 @@ def _pool_modality(
     *,
     attention_mask: np.ndarray | None = None,
     lengths: np.ndarray | None = None,
+    half_means: bool = False,
 ) -> tuple[np.ndarray, dict[str, Any]]:
     """Temporal mean, excluding padding and replacing nonfinite values by zero.
 
@@ -71,13 +72,22 @@ def _pool_modality(
                 mask = prefix
                 mask_source = "declared_prefix_lengths"
     counts = mask.sum(axis=1)
-    pooled = (clean * mask[..., None]).sum(axis=1) / np.maximum(counts[:, None], 1)
+    if half_means:
+        pooled = np.zeros((n, 2 * dimensions), dtype=np.float32)
+        for index in np.flatnonzero(counts):
+            frames = clean[index, mask[index]]
+            middle = (len(frames) + 1) // 2
+            pooled[index, :dimensions] = frames[:middle].mean(axis=0)
+            # A single valid frame represents both halves.
+            pooled[index, dimensions:] = frames[min(middle, len(frames) - 1):].mean(axis=0)
+    else:
+        pooled = (clean * mask[..., None]).sum(axis=1) / np.maximum(counts[:, None], 1)
     pooled = pooled.astype(np.float32)
     if not np.isfinite(pooled).all():
         raise ValueError("Pooling produced nonfinite features")
     return pooled, {
         "raw_shape": list(original.shape),
-        "pooled_dimension": int(dimensions),
+        "pooled_dimension": int(pooled.shape[1]),
         "raw_nonfinite_values_replaced": nonfinite,
         "pooling_mask": mask_source,
         "empty_sequences": int(np.count_nonzero(counts == 0)),
@@ -92,7 +102,7 @@ def _canonical_id(value: Any) -> str:
     return str(value)
 
 
-def prepare_dataset(input_path: str | Path, output_dir: str | Path) -> dict[str, Any]:
+def prepare_dataset(input_path: str | Path, output_dir: str | Path, *, half_means: bool = False) -> dict[str, Any]:
     """Write pooled_features.npz and metadata.json for the existing three splits.
 
     The pickle must contain MMSA's train/valid/test dictionaries. Split membership
@@ -115,6 +125,11 @@ def prepare_dataset(input_path: str | Path, output_dir: str | Path) -> dict[str,
         "pooling": "Temporal masked mean; BERT attention includes special tokens; nonfinite feature values become zero",
         "splits": {},
     }
+    if half_means:
+        arrays["half_means"] = np.array(True)
+        metadata["pooling"] = ("Concatenated masked means of the first and second halves of valid frames; "
+                               "odd extra frame in first half, singleton repeated, empty sequence zeros. "
+                               "BERT mask includes special tokens; nonfinite values become zero.")
     for split in SPLITS:
         if split not in raw:
             raise ValueError(f"Missing required official split: {split}")
@@ -145,6 +160,7 @@ def prepare_dataset(input_path: str | Path, output_dir: str | Path) -> dict[str,
             pooled, pool_info = _pool_modality(
                 features,
                 attention_mask=attention,
+                half_means=half_means,
                 lengths=data.get(f"{modality}_lengths") if modality != "text" else None,
             )
             arrays[f"{split}_{modality}"] = pooled

@@ -38,6 +38,10 @@ class ExperimentConfig:
     complete_training_fraction: float = 0.2
     device: str = "cpu"
     threads: int = 2
+    complete_only_eval: bool = False
+    selection_condition: str = "macro"
+    cosine_epochs: int | None = None
+    min_learning_rate: float = 0.0001
 
 
 def write_json(path: Path, value) -> None:
@@ -45,7 +49,12 @@ def write_json(path: Path, value) -> None:
 
 
 def _base_name(name: str) -> str:
-    return {"concat_dropout": "concat", "gated_no_dropout": "gated"}.get(name, name)
+    return {
+        "concat_dropout": "concat",
+        "concat_drop": "concat",
+        "gated_no_dropout": "gated",
+        "gated_with_no_drop": "gated",
+    }.get(name, name)
 
 
 def _set_seed(seed: int) -> None:
@@ -58,7 +67,8 @@ def _set_seed(seed: int) -> None:
 
 
 def _features(data, split, device):
-    return {name: torch.tensor(data[f"{split}_{name}"], device=device) for name in MODALITIES}
+    features = {name: torch.tensor(data[f"{split}_{name}"], device=device) for name in MODALITIES}
+    return features
 
 
 @torch.no_grad()
@@ -79,6 +89,13 @@ def _train_one(name, seed, data, dims, val_conditions, config, out_dir):
         {"params": [p for key, p in model.named_parameters() if key != "prior"], "weight_decay": config.weight_decay},
         {"params": [model.prior], "weight_decay": 0.0},
     ], lr=config.learning_rate)
+    scheduler = None
+    if config.cosine_epochs is not None:
+        if config.cosine_epochs < 2 or not 0 <= config.min_learning_rate <= config.learning_rate:
+            raise ValueError("Cosine decay needs at least two epochs and a minimum rate between zero and the initial rate")
+        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer, T_max=config.cosine_epochs - 1, eta_min=config.min_learning_rate
+        )
     loss_fn = nn.L1Loss()
     features = _features(data, "train", config.device)
     valid_features = _features(data, "valid", config.device)
@@ -86,7 +103,7 @@ def _train_one(name, seed, data, dims, val_conditions, config, out_dir):
     valid_y = data["valid_y"]
     generator = torch.Generator(device=config.device).manual_seed(seed + 1000)
     n = len(y)
-    use_modality_dropout = name in {"gated", "concat_dropout"}
+    use_modality_dropout = name in {"gated", "gated_text32", "fixed_60_20_20", "late_score_fusion", "concat_dropout", "concat_drop"}
     history, best_score, stale, best_epoch = [], float("inf"), 0, 0
     checkpoint = out_dir / "checkpoints" / f"{name}_{seed}.pt"
     started = time.perf_counter()
@@ -98,8 +115,8 @@ def _train_one(name, seed, data, dims, val_conditions, config, out_dir):
             batch = {key: value[indices] for key, value in features.items()}
             mask = torch.ones((len(indices), 3), device=config.device, dtype=torch.bool)
             if use_modality_dropout:
-                # Sample-level p covers light through heavy missingness. Keep
-                # 20% complete rows and retain all-missing rows during training.
+                # Draw one missingness probability per sample, then restore a
+                # configurable fraction of all samples to complete modality.
                 probability = torch.rand((len(indices), 1), generator=generator, device=config.device) * config.modality_dropout_max
                 mask = torch.rand((len(indices), 3), generator=generator, device=config.device) >= probability
                 complete = torch.rand((len(indices),), generator=generator, device=config.device) < config.complete_training_fraction
@@ -114,8 +131,11 @@ def _train_one(name, seed, data, dims, val_conditions, config, out_dir):
             total_loss += float(loss.detach()) * len(indices)
         val_predictions = predict_conditions(model, valid_features, val_conditions)
         per_condition = {condition: float(np.mean(np.abs(pred - valid_y))) for condition, pred in val_predictions.items()}
-        score = float(np.mean(list(per_condition.values())))
-        history.append({"epoch": epoch, "train_mae": total_loss / n, "validation_macro_mae": score, "validation_mae": per_condition})
+        macro_score = float(np.mean(list(per_condition.values())))
+        score = per_condition["complete"] if config.selection_condition == "complete" else macro_score
+        history.append({"epoch": epoch, "learning_rate": optimizer.param_groups[0]["lr"], "train_mae": total_loss / n, "validation_macro_mae": macro_score, "validation_selection_mae": score, "validation_mae": per_condition})
+        if scheduler is not None and epoch < config.cosine_epochs:
+            scheduler.step()
         if score < best_score - config.min_delta:
             best_score, best_epoch, stale = score, epoch, 0
             torch.save({"state_dict": model.state_dict(), "base_model": _base_name(name), "method": name, "input_dims": dims, "hidden_dim": config.hidden_dim, "dropout": config.dropout, "seed": seed, "best_epoch": epoch, "best_val_mae": score}, checkpoint)
@@ -126,7 +146,8 @@ def _train_one(name, seed, data, dims, val_conditions, config, out_dir):
     seconds = time.perf_counter() - started
     write_json(out_dir / "histories" / f"{name}_{seed}.json", history)
     result = {"model": name, "seed": seed, "best_epoch": best_epoch, "best_val_mae": best_score, "epochs": epoch, "seconds": seconds, "param_count": sum(p.numel() for p in model.parameters())}
-    print(f"{name:18} seed={seed} epoch={best_epoch:3}/{epoch:3} val_macro_MAE={best_score:.4f} time={seconds:.1f}s", flush=True)
+    metric = "val_complete_MAE" if config.selection_condition == "complete" or config.complete_only_eval else "val_macro_MAE"
+    print(f"{name:18} seed={seed} epoch={best_epoch:3}/{epoch:3} {metric}={best_score:.4f} time={seconds:.1f}s", flush=True)
     return result
 
 
@@ -138,7 +159,15 @@ def load_checkpoint(path, device="cpu"):
     return model, checkpoint
 
 
+def _evaluation_masks(n, seed, config):
+    if config.complete_only_eval:
+        return {"complete": np.ones((n, len(MODALITIES)), dtype=bool)}
+    return make_conditions(n, seed, config.missing_rates)
+
+
 def run_experiment(prepared_path, output_dir, config: ExperimentConfig):
+    if config.selection_condition not in {"macro", "complete"}:
+        raise ValueError("selection_condition must be 'macro' or 'complete'")
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     if (out / "config.json").exists():
@@ -149,19 +178,20 @@ def run_experiment(prepared_path, output_dir, config: ExperimentConfig):
     data = load_prepared(prepared_path)
     dims = {name: int(data[f"train_{name}"].shape[1]) for name in MODALITIES}
     source_hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("*.py")}
-    write_json(out / "config.json", {**asdict(config), "input_dims": dims, "python": platform.python_version(), "torch": torch.__version__, "numpy": np.__version__, "platform": platform.platform(), "source_sha256": source_hashes, "selection": "minimum validation macro-MAE across the same 8 predefined conditions; test excluded"})
+    selection = "full-modality validation MAE" if config.selection_condition == "complete" or config.complete_only_eval else "macro-MAE across validation conditions"
+    write_json(out / "config.json", {**asdict(config), "input_dims": dims, "python": platform.python_version(), "torch": torch.__version__, "numpy": np.__version__, "platform": platform.platform(), "source_sha256": source_hashes, "selection": selection})
     prepared_file = Path(prepared_path)
     metadata_path = (prepared_file if prepared_file.is_dir() else prepared_file.parent) / "metadata.json"
     if metadata_path.exists():
         (out / "data_metadata.json").write_bytes(metadata_path.read_bytes())
-    val_conditions = make_conditions(len(data["valid_y"]), config.validation_mask_seed, config.missing_rates)
+    val_conditions = _evaluation_masks(len(data["valid_y"]), config.validation_mask_seed, config)
     training = []
     # Finish every training/selection decision before evaluating any test label.
     for name in config.models:
         for seed in config.seeds:
             training.append(_train_one(name, seed, data, dims, val_conditions, config, out))
     write_json(out / "training.json", training)
-    conditions = make_conditions(len(data["test_y"]), config.test_mask_seed, config.missing_rates)
+    conditions = _evaluation_masks(len(data["test_y"]), config.test_mask_seed, config)
     write_json(out / "conditions.json", condition_summary(conditions))
     np.savez_compressed(out / "test_masks.npz", id=data["test_id"], **conditions)
     np.savez_compressed(out / "validation_masks.npz", id=data["valid_id"], **val_conditions)

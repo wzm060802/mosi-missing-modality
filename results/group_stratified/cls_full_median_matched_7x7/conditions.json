@@ -1,0 +1,58 @@
+{
+  "complete": {
+    "n": 683,
+    "missing_rate": 0.0,
+    "all_missing_count": 0,
+    "available_text": 683,
+    "available_audio": 683,
+    "available_vision": 683
+  },
+  "missing_text": {
+    "n": 683,
+    "missing_rate": 0.33333333333333337,
+    "all_missing_count": 0,
+    "available_text": 0,
+    "available_audio": 683,
+    "available_vision": 683
+  },
+  "missing_audio": {
+    "n": 683,
+    "missing_rate": 0.33333333333333337,
+    "all_missing_count": 0,
+    "available_text": 683,
+    "available_audio": 0,
+    "available_vision": 683
+  },
+  "missing_vision": {
+    "n": 683,
+    "missing_rate": 0.33333333333333337,
+    "all_missing_count": 0,
+    "available_text": 683,
+    "available_audio": 683,
+    "available_vision": 0
+  },
+  "random_0.1": {
+    "n": 683,
+    "missing_rate": 0.0980966325036603,
+    "all_missing_count": 0,
+    "available_text": 602,
+    "available_audio": 629,
+    "available_vision": 617
+  },
+  "random_0.3": {
+    "n": 683,
+    "missing_rate": 0.2898975109809663,
+    "all_missing_count": 16,
+    "available_text": 466,
+    "available_audio": 501,
+    "available_vision": 488
+  },
+  "random_0.5": {
+    "n": 683,
+    "missing_rate": 0.4904831625183016,
+    "all_missing_count": 80,
+    "available_text": 327,
+    "available_audio": 355,
+    "available_vision": 362
+  }
+}

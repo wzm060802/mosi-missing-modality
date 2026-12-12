@@ -1,0 +1,59 @@
+{
+  "models": [
+    "text",
+    "audio",
+    "vision",
+    "concat_drop",
+    "concat",
+    "gated",
+    "gated_with_no_drop"
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "hidden_dim": 64,
+  "dropout": 0.5,
+  "learning_rate": 0.001,
+  "weight_decay": 0.001,
+  "batch_size": 64,
+  "max_epochs": 120,
+  "patience": 18,
+  "min_delta": 0.0001,
+  "validation_mask_seed": 2025,
+  "test_mask_seed": 2026,
+  "missing_rates": [
+    0.1,
+    0.3,
+    0.5
+  ],
+  "modality_dropout_max": 0.7,
+  "complete_training_fraction": 0.5,
+  "device": "xpu",
+  "threads": 2,
+  "complete_only_eval": false,
+  "selection_condition": "complete",
+  "cosine_epochs": null,
+  "min_learning_rate": 0.0001,
+  "input_dims": {
+    "text": 768,
+    "audio": 5,
+    "vision": 20
+  },
+  "python": "3.12.10",
+  "torch": "2.15.0+xpu",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "source_sha256": {
+    "cli.py": "accdddca6f91bc869d6c47726123025b8e6a885af0824bb2d1d096c383a58773",
+    "data.py": "afccb5f6756c5c90305e04f05cc26a691ac77c5da7c7898e016a394b2c2a680a",
+    "evaluation.py": "f1ee3858cc860efb34937d69c446e8a145ea538769c62b674966b854eea0f700",
+    "models.py": "84f0710448b9b9fbb4e82b5b6c4d95a686b7cdefdc44fc4c9f26a47cde2adb8e",
+    "predict.py": "a0c666b099eaea8b844e5252883ec71b9bd7c9391e0992d071e933405b7b6907",
+    "report.py": "bc92eaa98ac88e250c1dec5451453cfd0049bcc0c616d7e6a91e2c93aa2805b6",
+    "train.py": "559eb895df5dec42ccd44c9ed21c75320dae137812064c93bb71352c6d8d81be",
+    "__init__.py": "8b8c385c08028e4ea89fbb224dcb961500380f5f6089be5a6cdd90c81b75be02"
+  },
+  "selection": "full-modality validation MAE"
+}

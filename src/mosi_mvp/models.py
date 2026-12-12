@@ -125,9 +125,17 @@ class MissingAwareGatedRegressor(SentimentRegressor):
     All-missing inputs bypass the fusion head and use a learned scalar prior.
     """
 
-    def __init__(self, input_dims: Mapping[str, int], hidden_dim: int, dropout: float):
+    def __init__(self, input_dims: Mapping[str, int], hidden_dim: int, dropout: float, text_bottleneck: int | None = None):
         super().__init__()
         self.encoders = nn.ModuleDict({name: _encoder(input_dims[name], hidden_dim, dropout) for name in MODALITIES})
+        if text_bottleneck is not None:
+            self.encoders["text"] = nn.Sequential(
+                nn.Linear(input_dims["text"], text_bottleneck),
+                nn.Linear(text_bottleneck, hidden_dim),
+                nn.LayerNorm(hidden_dim),
+                nn.ReLU(),
+                nn.Dropout(dropout),
+            )
         gate_dim = max(4, hidden_dim // 2)
         self.gate = nn.Sequential(
             nn.Linear(hidden_dim + len(MODALITIES), gate_dim),
@@ -151,13 +159,16 @@ class MissingAwareGatedRegressor(SentimentRegressor):
             states.append(torch.where(available[:, index, None], hidden, torch.zeros_like(hidden)))
         encoded = torch.stack(states, dim=1)
         mask_float = available.to(dtype=encoded.dtype)
-        gate_input = torch.cat((encoded, mask_float[:, None, :].expand(-1, len(MODALITIES), -1)), dim=-1)
-        scores = self.gate(gate_input).squeeze(-1)
-        # Finite fill handles all-missing rows without an undefined softmax.
-        weights = torch.softmax(scores.masked_fill(~available, torch.finfo(scores.dtype).min), dim=1)
+        weights = self._fusion_weights(encoded, available, mask_float)
         weights = weights * mask_float
         weights = weights / weights.sum(dim=1, keepdim=True).clamp_min(torch.finfo(weights.dtype).tiny)
         return encoded, weights, available
+
+    def _fusion_weights(self, encoded: Tensor, available: Tensor, mask_float: Tensor) -> Tensor:
+        gate_input = torch.cat((encoded, mask_float[:, None, :].expand(-1, len(MODALITIES), -1)), dim=-1)
+        scores = self.gate(gate_input).squeeze(-1)
+        # Finite fill handles all-missing rows without an undefined softmax.
+        return torch.softmax(scores.masked_fill(~available, torch.finfo(scores.dtype).min), dim=1)
 
     def attention_weights(self, batch: Mapping[str, Tensor], mask: Tensor) -> Tensor:
         """Return B x 3 weights; unavailable entries and all-missing rows are zero."""
@@ -170,6 +181,45 @@ class MissingAwareGatedRegressor(SentimentRegressor):
         raw = self.head(torch.cat((fused, mask_float), dim=-1)).squeeze(-1)
         raw = torch.where(available.any(dim=1), raw, self.prior.expand_as(raw))
         return _bounded(raw)
+
+
+class FixedFusionRegressor(MissingAwareGatedRegressor):
+    """Fuse text, audio and vision in a fixed 3:1:1 ratio among available inputs."""
+
+    def __init__(self, input_dims: Mapping[str, int], hidden_dim: int, dropout: float):
+        # Match the gated control's initialization of encoders and regression head.
+        super().__init__(input_dims, hidden_dim, dropout)
+        del self.gate
+        self.register_buffer("fixed_weights", torch.tensor([0.6, 0.2, 0.2]))
+
+    def _fusion_weights(self, encoded: Tensor, available: Tensor, mask_float: Tensor) -> Tensor:
+        return self.fixed_weights
+
+
+class LateScoreFusionRegressor(SentimentRegressor):
+    """Three unimodal regressors with jointly learned, normalized score weights."""
+
+    def __init__(self, input_dims: Mapping[str, int], hidden_dim: int, dropout: float):
+        super().__init__()
+        self.encoders = nn.ModuleDict({name: _encoder(input_dims[name], hidden_dim, dropout) for name in MODALITIES})
+        self.heads = nn.ModuleDict({name: nn.Linear(hidden_dim, 1) for name in MODALITIES})
+        self.weight_logits = nn.Parameter(torch.log(torch.tensor([0.6, 0.2, 0.2])))
+
+    def attention_weights(self, batch: Mapping[str, Tensor], mask: Tensor) -> Tensor:
+        """Global learned weights, renormalized over available modalities."""
+        available = _availability(batch, mask)
+        weights = torch.softmax(self.weight_logits, dim=0)[None, :] * available.to(self.weight_logits.dtype)
+        return weights / weights.sum(dim=1, keepdim=True).clamp_min(torch.finfo(weights.dtype).tiny)
+
+    def forward(self, batch: Mapping[str, Tensor], mask: Tensor) -> Tensor:
+        available = _availability(batch, mask)
+        scores = []
+        for index, name in enumerate(MODALITIES):
+            clean = _clean_feature(batch[name], available[:, index])
+            score = _bounded(self.heads[name](self.encoders[name](clean)))
+            scores.append(torch.where(available[:, index], score, torch.zeros_like(score)))
+        fused = (torch.stack(scores, dim=1) * self.attention_weights(batch, mask)).sum(dim=1)
+        return torch.where(available.any(dim=1), fused, _bounded(self.prior).expand_as(fused))
 
 
 def build_model(name: str, input_dims: dict[str, int], hidden_dim: int = 64, dropout: float = 0.2) -> nn.Module:
@@ -185,4 +235,10 @@ def build_model(name: str, input_dims: dict[str, int], hidden_dim: int = 64, dro
         return ConcatenationRegressor(dims, hidden_dim, dropout)
     if name == "gated":
         return MissingAwareGatedRegressor(dims, hidden_dim, dropout)
+    if name == "fixed_60_20_20":
+        return FixedFusionRegressor(dims, hidden_dim, dropout)
+    if name == "late_score_fusion":
+        return LateScoreFusionRegressor(dims, hidden_dim, dropout)
+    if name == "gated_text32":
+        return MissingAwareGatedRegressor(dims, hidden_dim, dropout, text_bottleneck=32)
     raise ValueError(f"Unknown model {name!r}; choose from text, audio, vision, concat, gated")

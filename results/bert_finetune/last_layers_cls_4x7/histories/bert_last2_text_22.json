@@ -1,0 +1,152 @@
+[
+  {
+    "epoch": 1,
+    "train_mae": 1.206360225551225,
+    "valid_complete_mae": 1.1021008299608759,
+    "valid_complete_pearson": 0.5842975323404479
+  },
+  {
+    "epoch": 2,
+    "train_mae": 0.9066012861479852,
+    "valid_complete_mae": 0.9668670277147835,
+    "valid_complete_pearson": 0.6829909367739914
+  },
+  {
+    "epoch": 3,
+    "train_mae": 0.7938997190782214,
+    "valid_complete_mae": 0.9115498325864756,
+    "valid_complete_pearson": 0.7176692248520432
+  },
+  {
+    "epoch": 4,
+    "train_mae": 0.7444246655498338,
+    "valid_complete_mae": 0.9347025073706844,
+    "valid_complete_pearson": 0.7182777018642265
+  },
+  {
+    "epoch": 5,
+    "train_mae": 0.715987429022789,
+    "valid_complete_mae": 0.9127713857812392,
+    "valid_complete_pearson": 0.7284598457969573
+  },
+  {
+    "epoch": 6,
+    "train_mae": 0.6468947040514783,
+    "valid_complete_mae": 0.8800140223811548,
+    "valid_complete_pearson": 0.7327182822609166
+  },
+  {
+    "epoch": 7,
+    "train_mae": 0.6050792614061884,
+    "valid_complete_mae": 0.8900991310426501,
+    "valid_complete_pearson": 0.7189924255370752
+  },
+  {
+    "epoch": 8,
+    "train_mae": 0.5744238251651931,
+    "valid_complete_mae": 0.8801750229695999,
+    "valid_complete_pearson": 0.7192558560483109
+  },
+  {
+    "epoch": 9,
+    "train_mae": 0.5623050173773573,
+    "valid_complete_mae": 0.8850869832064256,
+    "valid_complete_pearson": 0.7302858293077614
+  },
+  {
+    "epoch": 10,
+    "train_mae": 0.5280210369751089,
+    "valid_complete_mae": 0.878249058101375,
+    "valid_complete_pearson": 0.7297001025470266
+  },
+  {
+    "epoch": 11,
+    "train_mae": 0.4977867049266616,
+    "valid_complete_mae": 0.872626665198777,
+    "valid_complete_pearson": 0.7294126843717278
+  },
+  {
+    "epoch": 12,
+    "train_mae": 0.4783614014864339,
+    "valid_complete_mae": 0.8491300149133437,
+    "valid_complete_pearson": 0.7450195673431464
+  },
+  {
+    "epoch": 13,
+    "train_mae": 0.4664701278614478,
+    "valid_complete_mae": 0.8509907526620888,
+    "valid_complete_pearson": 0.7392863236676566
+  },
+  {
+    "epoch": 14,
+    "train_mae": 0.43853731017060743,
+    "valid_complete_mae": 0.831905065486655,
+    "valid_complete_pearson": 0.7571924477624582
+  },
+  {
+    "epoch": 15,
+    "train_mae": 0.4271119479031949,
+    "valid_complete_mae": 0.8459452053117179,
+    "valid_complete_pearson": 0.7503976027003916
+  },
+  {
+    "epoch": 16,
+    "train_mae": 0.415554310488181,
+    "valid_complete_mae": 0.8458542005122358,
+    "valid_complete_pearson": 0.7543627385410732
+  },
+  {
+    "epoch": 17,
+    "train_mae": 0.39439762639015263,
+    "valid_complete_mae": 0.828815407229498,
+    "valid_complete_pearson": 0.7497306319361449
+  },
+  {
+    "epoch": 18,
+    "train_mae": 0.39083214405912475,
+    "valid_complete_mae": 0.8360668618118138,
+    "valid_complete_pearson": 0.7517096013578979
+  },
+  {
+    "epoch": 19,
+    "train_mae": 0.3869975945706308,
+    "valid_complete_mae": 0.862737006735561,
+    "valid_complete_pearson": 0.7360716984521819
+  },
+  {
+    "epoch": 20,
+    "train_mae": 0.3626432643036976,
+    "valid_complete_mae": 0.8255394425723035,
+    "valid_complete_pearson": 0.7490356349311152
+  },
+  {
+    "epoch": 21,
+    "train_mae": 0.350138949108458,
+    "valid_complete_mae": 0.8393781974517199,
+    "valid_complete_pearson": 0.7401790252399667
+  },
+  {
+    "epoch": 22,
+    "train_mae": 0.3461170766119645,
+    "valid_complete_mae": 0.836850430031371,
+    "valid_complete_pearson": 0.7395609418765816
+  },
+  {
+    "epoch": 23,
+    "train_mae": 0.3418496503636844,
+    "valid_complete_mae": 0.8352003871141953,
+    "valid_complete_pearson": 0.7440147763270154
+  },
+  {
+    "epoch": 24,
+    "train_mae": 0.3276499252870818,
+    "valid_complete_mae": 0.8524943295435159,
+    "valid_complete_pearson": 0.7323181123868917
+  },
+  {
+    "epoch": 25,
+    "train_mae": 0.32487961944668464,
+    "valid_complete_mae": 0.831996146479711,
+    "valid_complete_pearson": 0.7520084710376039
+  }
+]

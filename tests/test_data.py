@@ -37,6 +37,13 @@ def _fixture_dataset():
     return result
 
 
+def test_half_means_split_valid_frames_in_order():
+    raw = np.array([[0, 2, 0, 4, 9], [0, 8, 0, 0, 0], [0, 0, 0, 0, 0]], dtype=np.float32)
+    pooled, info = _pool_modality(raw[..., None], half_means=True)
+    np.testing.assert_array_equal(pooled, [[3, 9], [8, 8], [0, 0]])
+    assert info["pooled_dimension"] == 2
+
+
 def test_standardization_fits_training_only_and_roundtrips(tmp_path):
     source = tmp_path / "source.pkl"
     with source.open("wb") as stream:

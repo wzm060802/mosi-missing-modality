@@ -1,0 +1,152 @@
+[
+  {
+    "epoch": 1,
+    "train_mae": 1.2043617234051784,
+    "valid_complete_mae": 1.132377331450126,
+    "valid_complete_pearson": 0.5680077964977134
+  },
+  {
+    "epoch": 2,
+    "train_mae": 0.9458895485349162,
+    "valid_complete_mae": 0.9996138841938634,
+    "valid_complete_pearson": 0.6712749704829972
+  },
+  {
+    "epoch": 3,
+    "train_mae": 0.8652323836292434,
+    "valid_complete_mae": 0.978987225156489,
+    "valid_complete_pearson": 0.6878961556215818
+  },
+  {
+    "epoch": 4,
+    "train_mae": 0.7947400773982765,
+    "valid_complete_mae": 0.9084984903756578,
+    "valid_complete_pearson": 0.7204703315221385
+  },
+  {
+    "epoch": 5,
+    "train_mae": 0.7588262396438099,
+    "valid_complete_mae": 0.920725829626828,
+    "valid_complete_pearson": 0.7137008856751511
+  },
+  {
+    "epoch": 6,
+    "train_mae": 0.7138501639213889,
+    "valid_complete_mae": 0.9048558668758085,
+    "valid_complete_pearson": 0.7235027777221648
+  },
+  {
+    "epoch": 7,
+    "train_mae": 0.6820874371307661,
+    "valid_complete_mae": 0.8931789775277329,
+    "valid_complete_pearson": 0.725309210245347
+  },
+  {
+    "epoch": 8,
+    "train_mae": 0.6632413060355038,
+    "valid_complete_mae": 0.8893774701485727,
+    "valid_complete_pearson": 0.7217887804111567
+  },
+  {
+    "epoch": 9,
+    "train_mae": 0.6423437428251605,
+    "valid_complete_mae": 0.8893491170129141,
+    "valid_complete_pearson": 0.7224263191333109
+  },
+  {
+    "epoch": 10,
+    "train_mae": 0.5942579846469412,
+    "valid_complete_mae": 0.8730956507505092,
+    "valid_complete_pearson": 0.7288238370839082
+  },
+  {
+    "epoch": 11,
+    "train_mae": 0.5998796710158434,
+    "valid_complete_mae": 0.8832763325073248,
+    "valid_complete_pearson": 0.7241294069095803
+  },
+  {
+    "epoch": 12,
+    "train_mae": 0.5691252977723644,
+    "valid_complete_mae": 0.8833626240703346,
+    "valid_complete_pearson": 0.7211293080461443
+  },
+  {
+    "epoch": 13,
+    "train_mae": 0.5591438808637987,
+    "valid_complete_mae": 0.8678437901343581,
+    "valid_complete_pearson": 0.7263884892089608
+  },
+  {
+    "epoch": 14,
+    "train_mae": 0.5338564244479034,
+    "valid_complete_mae": 0.8682872079593418,
+    "valid_complete_pearson": 0.7238938260747534
+  },
+  {
+    "epoch": 15,
+    "train_mae": 0.5064983899905303,
+    "valid_complete_mae": 0.8820739812888693,
+    "valid_complete_pearson": 0.7210968977914003
+  },
+  {
+    "epoch": 16,
+    "train_mae": 0.49602842809069564,
+    "valid_complete_mae": 0.8718644882995619,
+    "valid_complete_pearson": 0.7262628100310593
+  },
+  {
+    "epoch": 17,
+    "train_mae": 0.48322062535542193,
+    "valid_complete_mae": 0.8805932302158082,
+    "valid_complete_pearson": 0.7157268711859269
+  },
+  {
+    "epoch": 18,
+    "train_mae": 0.4728441695418685,
+    "valid_complete_mae": 0.877017119758067,
+    "valid_complete_pearson": 0.7237358738761971
+  },
+  {
+    "epoch": 19,
+    "train_mae": 0.47168527754760603,
+    "valid_complete_mae": 0.8821956769656797,
+    "valid_complete_pearson": 0.7147183304835494
+  },
+  {
+    "epoch": 20,
+    "train_mae": 0.44896506439209727,
+    "valid_complete_mae": 0.8716759560853405,
+    "valid_complete_pearson": 0.7152524048812715
+  },
+  {
+    "epoch": 21,
+    "train_mae": 0.44696064281779285,
+    "valid_complete_mae": 0.8540586479227811,
+    "valid_complete_pearson": 0.7257320032062134
+  },
+  {
+    "epoch": 22,
+    "train_mae": 0.42266014157983,
+    "valid_complete_mae": 0.8624309878531989,
+    "valid_complete_pearson": 0.7330184504089609
+  },
+  {
+    "epoch": 23,
+    "train_mae": 0.420709605679798,
+    "valid_complete_mae": 0.8538404377177358,
+    "valid_complete_pearson": 0.7362237497213011
+  },
+  {
+    "epoch": 24,
+    "train_mae": 0.4149604984718691,
+    "valid_complete_mae": 0.8598390005805476,
+    "valid_complete_pearson": 0.7270730300726245
+  },
+  {
+    "epoch": 25,
+    "train_mae": 0.4008699661567575,
+    "valid_complete_mae": 0.8445625103619682,
+    "valid_complete_pearson": 0.7315211811137464
+  }
+]

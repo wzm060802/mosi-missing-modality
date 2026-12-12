@@ -1,0 +1,57 @@
+{
+  "data": "D:\\复旦\\sbk\\大三上\\ML\\mosi-missing-modality-clean\\data\\processed\\gated_new\\cls_text_original",
+  "original_split": {
+    "train": 1284,
+    "valid": 229,
+    "test": 686
+  },
+  "bert_model": "bert-base-uncased",
+  "trainable_bert_layers": {
+    "1": [
+      11
+    ],
+    "2": [
+      10,
+      11
+    ]
+  },
+  "frozen_bert_prefix": "eval-mode, float32 cached outputs; embeddings and layers before the last one/two",
+  "text": "BERT last hidden state at [CLS] position 0; no pooler",
+  "audio_vision": "masked mean of valid frames; standardized on training split",
+  "heads": "independent 768/5/20 to 64 regressors; gated uses learned fusion; dropout 0.5",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "depths": [
+    1,
+    2
+  ],
+  "models": [
+    "gated",
+    "text"
+  ],
+  "batch": 4,
+  "gradient_accumulation": 8,
+  "max_epochs": 25,
+  "patience": 8,
+  "selection": "full-modality validation MAE",
+  "optimizer": "AdamW",
+  "loss": "L1",
+  "bert_lr": 2e-05,
+  "head_lr": 0.0005,
+  "bert_weight_decay": 0.01,
+  "head_weight_decay": 0.001,
+  "gradient_clip": 1.0,
+  "gated_training_missingness": "per sample p~Uniform(0,0.7); independent modality dropout; restore all modalities with probability 0.5",
+  "text_training_missingness": "none",
+  "test_mask_seed": 2026,
+  "test_missing_rates": [
+    0.1,
+    0.3,
+    0.5
+  ],
+  "device": "xpu",
+  "torch": "2.15.0+xpu"
+}

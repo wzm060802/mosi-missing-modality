@@ -1,0 +1,18 @@
+{
+  "source": "data\\raw\\aligned_50.pkl",
+  "source_sha256": "d3994fd25681f9c7ad6e9c6596a6fe9b4beb85ff7d478ba978b124139002e5f9",
+  "reference": "data\\processed\\gated_new\\control",
+  "text_representation": "MMSA frozen BERT text feature at token position 0; token ID 101 ([CLS]) checked for every sample",
+  "text_normalization": "per-feature mean and population std fitted on the original training split only",
+  "audio_vision": "copied from original full-split control; masked means of nonzero valid frames; used by multimodal models",
+  "splits": {
+    "train": 1284,
+    "valid": 229,
+    "test": 686
+  },
+  "input_dims": {
+    "text": 768,
+    "audio": 5,
+    "vision": 20
+  }
+}

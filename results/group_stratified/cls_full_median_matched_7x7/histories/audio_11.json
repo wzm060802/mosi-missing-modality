@@ -1,0 +1,722 @@
+[
+  {
+    "epoch": 1,
+    "learning_rate": 0.001,
+    "train_mae": 1.4026737503504474,
+    "validation_macro_mae": 1.3971937383924211,
+    "validation_selection_mae": 1.392514944076538,
+    "validation_mae": {
+      "complete": 1.392514944076538,
+      "missing_text": 1.392514944076538,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.392514944076538,
+      "random_0.1": 1.3942670822143555,
+      "random_0.3": 1.398598313331604,
+      "random_0.5": 1.3966704607009888
+    }
+  },
+  {
+    "epoch": 2,
+    "learning_rate": 0.001,
+    "train_mae": 1.359887600223378,
+    "validation_macro_mae": 1.3840551376342773,
+    "validation_selection_mae": 1.3730872869491577,
+    "validation_mae": {
+      "complete": 1.3730872869491577,
+      "missing_text": 1.3730872869491577,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3730872869491577,
+      "random_0.1": 1.3797290325164795,
+      "random_0.3": 1.3872201442718506,
+      "random_0.5": 1.3888994455337524
+    }
+  },
+  {
+    "epoch": 3,
+    "learning_rate": 0.001,
+    "train_mae": 1.3599274442353602,
+    "validation_macro_mae": 1.3775008576256889,
+    "validation_selection_mae": 1.3627712726593018,
+    "validation_mae": {
+      "complete": 1.3627712726593018,
+      "missing_text": 1.3627712726593018,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3627712726593018,
+      "random_0.1": 1.372963786125183,
+      "random_0.3": 1.3822208642959595,
+      "random_0.5": 1.3857320547103882
+    }
+  },
+  {
+    "epoch": 4,
+    "learning_rate": 0.001,
+    "train_mae": 1.3502735127734766,
+    "validation_macro_mae": 1.3746324266706194,
+    "validation_selection_mae": 1.3573451042175293,
+    "validation_mae": {
+      "complete": 1.3573451042175293,
+      "missing_text": 1.3573451042175293,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3573451042175293,
+      "random_0.1": 1.3702046871185303,
+      "random_0.3": 1.382516622543335,
+      "random_0.5": 1.384394884109497
+    }
+  },
+  {
+    "epoch": 5,
+    "learning_rate": 0.001,
+    "train_mae": 1.3490161698152119,
+    "validation_macro_mae": 1.3739045858383179,
+    "validation_selection_mae": 1.356048822402954,
+    "validation_mae": {
+      "complete": 1.356048822402954,
+      "missing_text": 1.356048822402954,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.356048822402954,
+      "random_0.1": 1.3693293333053589,
+      "random_0.3": 1.3820574283599854,
+      "random_0.5": 1.3845233917236328
+    }
+  },
+  {
+    "epoch": 6,
+    "learning_rate": 0.001,
+    "train_mae": 1.362801943214951,
+    "validation_macro_mae": 1.3722383635384696,
+    "validation_selection_mae": 1.3531972169876099,
+    "validation_mae": {
+      "complete": 1.3531972169876099,
+      "missing_text": 1.3531972169876099,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3531972169876099,
+      "random_0.1": 1.3675404787063599,
+      "random_0.3": 1.3813725709915161,
+      "random_0.5": 1.3838883638381958
+    }
+  },
+  {
+    "epoch": 7,
+    "learning_rate": 0.001,
+    "train_mae": 1.3491242715820728,
+    "validation_macro_mae": 1.3705336877277918,
+    "validation_selection_mae": 1.3505496978759766,
+    "validation_mae": {
+      "complete": 1.3505496978759766,
+      "missing_text": 1.3505496978759766,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3505496978759766,
+      "random_0.1": 1.366005539894104,
+      "random_0.3": 1.381049633026123,
+      "random_0.5": 1.381756067276001
+    }
+  },
+  {
+    "epoch": 8,
+    "learning_rate": 0.001,
+    "train_mae": 1.3489632528579651,
+    "validation_macro_mae": 1.369616150856018,
+    "validation_selection_mae": 1.3489168882369995,
+    "validation_mae": {
+      "complete": 1.3489168882369995,
+      "missing_text": 1.3489168882369995,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3489168882369995,
+      "random_0.1": 1.3652782440185547,
+      "random_0.3": 1.3799430131912231,
+      "random_0.5": 1.3820656538009644
+    }
+  },
+  {
+    "epoch": 9,
+    "learning_rate": 0.001,
+    "train_mae": 1.3400558102455584,
+    "validation_macro_mae": 1.3681774309703283,
+    "validation_selection_mae": 1.3467198610305786,
+    "validation_mae": {
+      "complete": 1.3467198610305786,
+      "missing_text": 1.3467198610305786,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3467198610305786,
+      "random_0.1": 1.3633863925933838,
+      "random_0.3": 1.3784734010696411,
+      "random_0.5": 1.3819471597671509
+    }
+  },
+  {
+    "epoch": 10,
+    "learning_rate": 0.001,
+    "train_mae": 1.347560321867234,
+    "validation_macro_mae": 1.3720389263970512,
+    "validation_selection_mae": 1.3514875173568726,
+    "validation_mae": {
+      "complete": 1.3514875173568726,
+      "missing_text": 1.3514875173568726,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3514875173568726,
+      "random_0.1": 1.3674741983413696,
+      "random_0.3": 1.3812350034713745,
+      "random_0.5": 1.3878252506256104
+    }
+  },
+  {
+    "epoch": 11,
+    "learning_rate": 0.001,
+    "train_mae": 1.3393929961126603,
+    "validation_macro_mae": 1.3710383347102575,
+    "validation_selection_mae": 1.3499510288238525,
+    "validation_mae": {
+      "complete": 1.3499510288238525,
+      "missing_text": 1.3499510288238525,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3499510288238525,
+      "random_0.1": 1.3664379119873047,
+      "random_0.3": 1.3815834522247314,
+      "random_0.5": 1.3861184120178223
+    }
+  },
+  {
+    "epoch": 12,
+    "learning_rate": 0.001,
+    "train_mae": 1.3335880126470723,
+    "validation_macro_mae": 1.3689428567886353,
+    "validation_selection_mae": 1.3461164236068726,
+    "validation_mae": {
+      "complete": 1.3461164236068726,
+      "missing_text": 1.3461164236068726,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3461164236068726,
+      "random_0.1": 1.364241123199463,
+      "random_0.3": 1.381151556968689,
+      "random_0.5": 1.3855825662612915
+    }
+  },
+  {
+    "epoch": 13,
+    "learning_rate": 0.001,
+    "train_mae": 1.335081839932542,
+    "validation_macro_mae": 1.3696393455777849,
+    "validation_selection_mae": 1.347226619720459,
+    "validation_mae": {
+      "complete": 1.347226619720459,
+      "missing_text": 1.347226619720459,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.347226619720459,
+      "random_0.1": 1.3655860424041748,
+      "random_0.3": 1.3811994791030884,
+      "random_0.5": 1.3857345581054688
+    }
+  },
+  {
+    "epoch": 14,
+    "learning_rate": 0.001,
+    "train_mae": 1.3451314522598503,
+    "validation_macro_mae": 1.3719343968800135,
+    "validation_selection_mae": 1.3501957654953003,
+    "validation_mae": {
+      "complete": 1.3501957654953003,
+      "missing_text": 1.3501957654953003,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3501957654953003,
+      "random_0.1": 1.3681384325027466,
+      "random_0.3": 1.381969928741455,
+      "random_0.5": 1.389569640159607
+    }
+  },
+  {
+    "epoch": 15,
+    "learning_rate": 0.001,
+    "train_mae": 1.3240431632513203,
+    "validation_macro_mae": 1.3737713098526,
+    "validation_selection_mae": 1.3531800508499146,
+    "validation_mae": {
+      "complete": 1.3531800508499146,
+      "missing_text": 1.3531800508499146,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3531800508499146,
+      "random_0.1": 1.370671272277832,
+      "random_0.3": 1.3839502334594727,
+      "random_0.5": 1.3889620304107666
+    }
+  },
+  {
+    "epoch": 16,
+    "learning_rate": 0.001,
+    "train_mae": 1.329196442286792,
+    "validation_macro_mae": 1.3720789807183402,
+    "validation_selection_mae": 1.350590705871582,
+    "validation_mae": {
+      "complete": 1.350590705871582,
+      "missing_text": 1.350590705871582,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.350590705871582,
+      "random_0.1": 1.3689815998077393,
+      "random_0.3": 1.383297324180603,
+      "random_0.5": 1.3872263431549072
+    }
+  },
+  {
+    "epoch": 17,
+    "learning_rate": 0.001,
+    "train_mae": 1.3351876476859303,
+    "validation_macro_mae": 1.3730828591755457,
+    "validation_selection_mae": 1.351742148399353,
+    "validation_mae": {
+      "complete": 1.351742148399353,
+      "missing_text": 1.351742148399353,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.351742148399353,
+      "random_0.1": 1.3700098991394043,
+      "random_0.3": 1.3838435411453247,
+      "random_0.5": 1.389224648475647
+    }
+  },
+  {
+    "epoch": 18,
+    "learning_rate": 0.001,
+    "train_mae": 1.3192140078266308,
+    "validation_macro_mae": 1.3732033967971802,
+    "validation_selection_mae": 1.3516732454299927,
+    "validation_mae": {
+      "complete": 1.3516732454299927,
+      "missing_text": 1.3516732454299927,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3516732454299927,
+      "random_0.1": 1.370420217514038,
+      "random_0.3": 1.3842599391937256,
+      "random_0.5": 1.3894484043121338
+    }
+  },
+  {
+    "epoch": 19,
+    "learning_rate": 0.001,
+    "train_mae": 1.317585421721759,
+    "validation_macro_mae": 1.374648128237043,
+    "validation_selection_mae": 1.353350281715393,
+    "validation_mae": {
+      "complete": 1.353350281715393,
+      "missing_text": 1.353350281715393,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.353350281715393,
+      "random_0.1": 1.3717327117919922,
+      "random_0.3": 1.3853492736816406,
+      "random_0.5": 1.392128586769104
+    }
+  },
+  {
+    "epoch": 20,
+    "learning_rate": 0.001,
+    "train_mae": 1.3284525822108821,
+    "validation_macro_mae": 1.3725449357713972,
+    "validation_selection_mae": 1.3508669137954712,
+    "validation_mae": {
+      "complete": 1.3508669137954712,
+      "missing_text": 1.3508669137954712,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3508669137954712,
+      "random_0.1": 1.3697134256362915,
+      "random_0.3": 1.38265860080719,
+      "random_0.5": 1.3895663022994995
+    }
+  },
+  {
+    "epoch": 21,
+    "learning_rate": 0.001,
+    "train_mae": 1.3303694144297202,
+    "validation_macro_mae": 1.3730948652539934,
+    "validation_selection_mae": 1.351196050643921,
+    "validation_mae": {
+      "complete": 1.351196050643921,
+      "missing_text": 1.351196050643921,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.351196050643921,
+      "random_0.1": 1.3698899745941162,
+      "random_0.3": 1.3821853399276733,
+      "random_0.5": 1.3927251100540161
+    }
+  },
+  {
+    "epoch": 22,
+    "learning_rate": 0.001,
+    "train_mae": 1.3207623360221952,
+    "validation_macro_mae": 1.372330938066755,
+    "validation_selection_mae": 1.350121021270752,
+    "validation_mae": {
+      "complete": 1.350121021270752,
+      "missing_text": 1.350121021270752,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.350121021270752,
+      "random_0.1": 1.368967056274414,
+      "random_0.3": 1.3820737600326538,
+      "random_0.5": 1.3916372060775757
+    }
+  },
+  {
+    "epoch": 23,
+    "learning_rate": 0.001,
+    "train_mae": 1.3322161635072314,
+    "validation_macro_mae": 1.3725896392549788,
+    "validation_selection_mae": 1.3496836423873901,
+    "validation_mae": {
+      "complete": 1.3496836423873901,
+      "missing_text": 1.3496836423873901,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3496836423873901,
+      "random_0.1": 1.3694043159484863,
+      "random_0.3": 1.382819652557373,
+      "random_0.5": 1.3935770988464355
+    }
+  },
+  {
+    "epoch": 24,
+    "learning_rate": 0.001,
+    "train_mae": 1.3173469866296197,
+    "validation_macro_mae": 1.3719394377299718,
+    "validation_selection_mae": 1.3488513231277466,
+    "validation_mae": {
+      "complete": 1.3488513231277466,
+      "missing_text": 1.3488513231277466,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3488513231277466,
+      "random_0.1": 1.3687152862548828,
+      "random_0.3": 1.381892442703247,
+      "random_0.5": 1.3931388854980469
+    }
+  },
+  {
+    "epoch": 25,
+    "learning_rate": 0.001,
+    "train_mae": 1.3169253235197254,
+    "validation_macro_mae": 1.3727195433207922,
+    "validation_selection_mae": 1.3486486673355103,
+    "validation_mae": {
+      "complete": 1.3486486673355103,
+      "missing_text": 1.3486486673355103,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3486486673355103,
+      "random_0.1": 1.3700058460235596,
+      "random_0.3": 1.3839623928070068,
+      "random_0.5": 1.3958470821380615
+    }
+  },
+  {
+    "epoch": 26,
+    "learning_rate": 0.001,
+    "train_mae": 1.3370602501041695,
+    "validation_macro_mae": 1.370312009538923,
+    "validation_selection_mae": 1.3454995155334473,
+    "validation_mae": {
+      "complete": 1.3454995155334473,
+      "missing_text": 1.3454995155334473,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3454995155334473,
+      "random_0.1": 1.3676530122756958,
+      "random_0.3": 1.3825331926345825,
+      "random_0.5": 1.392223834991455
+    }
+  },
+  {
+    "epoch": 27,
+    "learning_rate": 0.001,
+    "train_mae": 1.3145106795233048,
+    "validation_macro_mae": 1.3673611198152815,
+    "validation_selection_mae": 1.3423036336898804,
+    "validation_mae": {
+      "complete": 1.3423036336898804,
+      "missing_text": 1.3423036336898804,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3423036336898804,
+      "random_0.1": 1.3649303913116455,
+      "random_0.3": 1.3801343441009521,
+      "random_0.5": 1.3862767219543457
+    }
+  },
+  {
+    "epoch": 28,
+    "learning_rate": 0.001,
+    "train_mae": 1.3065274798452622,
+    "validation_macro_mae": 1.3679007291793823,
+    "validation_selection_mae": 1.343069076538086,
+    "validation_mae": {
+      "complete": 1.343069076538086,
+      "missing_text": 1.343069076538086,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.343069076538086,
+      "random_0.1": 1.3656092882156372,
+      "random_0.3": 1.3808529376983643,
+      "random_0.5": 1.3863601684570312
+    }
+  },
+  {
+    "epoch": 29,
+    "learning_rate": 0.001,
+    "train_mae": 1.3145027995573408,
+    "validation_macro_mae": 1.369309936250959,
+    "validation_selection_mae": 1.3453630208969116,
+    "validation_mae": {
+      "complete": 1.3453630208969116,
+      "missing_text": 1.3453630208969116,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3453630208969116,
+      "random_0.1": 1.3670976161956787,
+      "random_0.3": 1.3819973468780518,
+      "random_0.5": 1.3867100477218628
+    }
+  },
+  {
+    "epoch": 30,
+    "learning_rate": 0.001,
+    "train_mae": 1.3236597138156223,
+    "validation_macro_mae": 1.3718235833304269,
+    "validation_selection_mae": 1.3485503196716309,
+    "validation_mae": {
+      "complete": 1.3485503196716309,
+      "missing_text": 1.3485503196716309,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3485503196716309,
+      "random_0.1": 1.3699451684951782,
+      "random_0.3": 1.3843777179718018,
+      "random_0.5": 1.38951575756073
+    }
+  },
+  {
+    "epoch": 31,
+    "learning_rate": 0.001,
+    "train_mae": 1.3071329024979113,
+    "validation_macro_mae": 1.3733739342008318,
+    "validation_selection_mae": 1.3503555059432983,
+    "validation_mae": {
+      "complete": 1.3503555059432983,
+      "missing_text": 1.3503555059432983,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3503555059432983,
+      "random_0.1": 1.37150239944458,
+      "random_0.3": 1.3848105669021606,
+      "random_0.5": 1.3929625749588013
+    }
+  },
+  {
+    "epoch": 32,
+    "learning_rate": 0.001,
+    "train_mae": 1.3048603950307527,
+    "validation_macro_mae": 1.3738253457205636,
+    "validation_selection_mae": 1.350717306137085,
+    "validation_mae": {
+      "complete": 1.350717306137085,
+      "missing_text": 1.350717306137085,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.350717306137085,
+      "random_0.1": 1.372124433517456,
+      "random_0.3": 1.385210394859314,
+      "random_0.5": 1.3940151929855347
+    }
+  },
+  {
+    "epoch": 33,
+    "learning_rate": 0.001,
+    "train_mae": 1.325506418038899,
+    "validation_macro_mae": 1.3776399067470007,
+    "validation_selection_mae": 1.3556270599365234,
+    "validation_mae": {
+      "complete": 1.3556270599365234,
+      "missing_text": 1.3556270599365234,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3556270599365234,
+      "random_0.1": 1.3764322996139526,
+      "random_0.3": 1.3884272575378418,
+      "random_0.5": 1.3984631299972534
+    }
+  },
+  {
+    "epoch": 34,
+    "learning_rate": 0.001,
+    "train_mae": 1.3097651832298547,
+    "validation_macro_mae": 1.3767997196742467,
+    "validation_selection_mae": 1.3545024394989014,
+    "validation_mae": {
+      "complete": 1.3545024394989014,
+      "missing_text": 1.3545024394989014,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3545024394989014,
+      "random_0.1": 1.375978946685791,
+      "random_0.3": 1.3879772424697876,
+      "random_0.5": 1.396859049797058
+    }
+  },
+  {
+    "epoch": 35,
+    "learning_rate": 0.001,
+    "train_mae": 1.3167945936960006,
+    "validation_macro_mae": 1.3788609504699707,
+    "validation_selection_mae": 1.358022689819336,
+    "validation_mae": {
+      "complete": 1.358022689819336,
+      "missing_text": 1.358022689819336,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.358022689819336,
+      "random_0.1": 1.3780934810638428,
+      "random_0.3": 1.3892552852630615,
+      "random_0.5": 1.397334337234497
+    }
+  },
+  {
+    "epoch": 36,
+    "learning_rate": 0.001,
+    "train_mae": 1.300268852664339,
+    "validation_macro_mae": 1.3776188407625471,
+    "validation_selection_mae": 1.3565376996994019,
+    "validation_mae": {
+      "complete": 1.3565376996994019,
+      "missing_text": 1.3565376996994019,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3565376996994019,
+      "random_0.1": 1.376772165298462,
+      "random_0.3": 1.3870362043380737,
+      "random_0.5": 1.3966349363327026
+    }
+  },
+  {
+    "epoch": 37,
+    "learning_rate": 0.001,
+    "train_mae": 1.3116094685714068,
+    "validation_macro_mae": 1.3758504561015539,
+    "validation_selection_mae": 1.3539423942565918,
+    "validation_mae": {
+      "complete": 1.3539423942565918,
+      "missing_text": 1.3539423942565918,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3539423942565918,
+      "random_0.1": 1.3748277425765991,
+      "random_0.3": 1.3852986097335815,
+      "random_0.5": 1.3957241773605347
+    }
+  },
+  {
+    "epoch": 38,
+    "learning_rate": 0.001,
+    "train_mae": 1.3025461323994143,
+    "validation_macro_mae": 1.374766503061567,
+    "validation_selection_mae": 1.352899432182312,
+    "validation_mae": {
+      "complete": 1.352899432182312,
+      "missing_text": 1.352899432182312,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.352899432182312,
+      "random_0.1": 1.3738383054733276,
+      "random_0.3": 1.3840080499649048,
+      "random_0.5": 1.393545389175415
+    }
+  },
+  {
+    "epoch": 39,
+    "learning_rate": 0.001,
+    "train_mae": 1.3076199389617267,
+    "validation_macro_mae": 1.3768263033458166,
+    "validation_selection_mae": 1.3558093309402466,
+    "validation_mae": {
+      "complete": 1.3558093309402466,
+      "missing_text": 1.3558093309402466,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3558093309402466,
+      "random_0.1": 1.376157522201538,
+      "random_0.3": 1.386173129081726,
+      "random_0.5": 1.3947499990463257
+    }
+  },
+  {
+    "epoch": 40,
+    "learning_rate": 0.001,
+    "train_mae": 1.3150104397465747,
+    "validation_macro_mae": 1.376329473086766,
+    "validation_selection_mae": 1.3552219867706299,
+    "validation_mae": {
+      "complete": 1.3552219867706299,
+      "missing_text": 1.3552219867706299,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3552219867706299,
+      "random_0.1": 1.3755245208740234,
+      "random_0.3": 1.3845373392105103,
+      "random_0.5": 1.3953030109405518
+    }
+  },
+  {
+    "epoch": 41,
+    "learning_rate": 0.001,
+    "train_mae": 1.3138204583861948,
+    "validation_macro_mae": 1.3808644158499581,
+    "validation_selection_mae": 1.3609957695007324,
+    "validation_mae": {
+      "complete": 1.3609957695007324,
+      "missing_text": 1.3609957695007324,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3609957695007324,
+      "random_0.1": 1.3810433149337769,
+      "random_0.3": 1.3900775909423828,
+      "random_0.5": 1.3986672163009644
+    }
+  },
+  {
+    "epoch": 42,
+    "learning_rate": 0.001,
+    "train_mae": 1.3205481614584125,
+    "validation_macro_mae": 1.3782307931355067,
+    "validation_selection_mae": 1.3578449487686157,
+    "validation_mae": {
+      "complete": 1.3578449487686157,
+      "missing_text": 1.3578449487686157,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3578449487686157,
+      "random_0.1": 1.3784329891204834,
+      "random_0.3": 1.389057993888855,
+      "random_0.5": 1.393314242362976
+    }
+  },
+  {
+    "epoch": 43,
+    "learning_rate": 0.001,
+    "train_mae": 1.305593546262511,
+    "validation_macro_mae": 1.3776771341051375,
+    "validation_selection_mae": 1.356817603111267,
+    "validation_mae": {
+      "complete": 1.356817603111267,
+      "missing_text": 1.356817603111267,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.356817603111267,
+      "random_0.1": 1.3780544996261597,
+      "random_0.3": 1.3889325857162476,
+      "random_0.5": 1.3930245637893677
+    }
+  },
+  {
+    "epoch": 44,
+    "learning_rate": 0.001,
+    "train_mae": 1.3111562084131203,
+    "validation_macro_mae": 1.3765895366668701,
+    "validation_selection_mae": 1.3550461530685425,
+    "validation_mae": {
+      "complete": 1.3550461530685425,
+      "missing_text": 1.3550461530685425,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3550461530685425,
+      "random_0.1": 1.3764289617538452,
+      "random_0.3": 1.3874571323394775,
+      "random_0.5": 1.3938267230987549
+    }
+  },
+  {
+    "epoch": 45,
+    "learning_rate": 0.001,
+    "train_mae": 1.3027536441379948,
+    "validation_macro_mae": 1.3736457824707031,
+    "validation_selection_mae": 1.3514037132263184,
+    "validation_mae": {
+      "complete": 1.3514037132263184,
+      "missing_text": 1.3514037132263184,
+      "missing_audio": 1.4132754802703857,
+      "missing_vision": 1.3514037132263184,
+      "random_0.1": 1.372979760169983,
+      "random_0.3": 1.3843978643417358,
+      "random_0.5": 1.3906562328338623
+    }
+  }
+]

@@ -1,0 +1,134 @@
+{
+  "method": "MAE and Pearson on mean prediction across seeds 11, 22, 33",
+  "n_test": 686,
+  "baseline": {
+    "method": "constant training-label median",
+    "prediction": 0.20000000298023224,
+    "mae": 1.4558552037218568,
+    "pearson": null
+  },
+  "results": {
+    "bert_last1_gated": {
+      "complete": {
+        "mae": 0.8330011482516158,
+        "pearson": 0.7286399210983414
+      },
+      "missing_text": {
+        "mae": 1.4383112444959305,
+        "pearson": 0.2509929572781437
+      },
+      "missing_audio": {
+        "mae": 0.8388525891191063,
+        "pearson": 0.7251058421519586
+      },
+      "missing_vision": {
+        "mae": 0.8351164715357978,
+        "pearson": 0.7250519371517238
+      },
+      "random_0.1": {
+        "mae": 0.9369650088429163,
+        "pearson": 0.6520029081113433
+      },
+      "random_0.3": {
+        "mae": 1.0781819679500786,
+        "pearson": 0.56309640800901
+      },
+      "random_0.5": {
+        "mae": 1.2022040032506065,
+        "pearson": 0.47758799711474376
+      }
+    },
+    "bert_last1_text": {
+      "complete": {
+        "mae": 0.8620916480013867,
+        "pearson": 0.7141317985968775
+      },
+      "missing_text": {
+        "mae": null,
+        "pearson": null,
+        "reason": "only input absent; see training-median baseline"
+      },
+      "missing_audio": {
+        "mae": 0.8620916479796649,
+        "pearson": 0.7141317986002255
+      },
+      "missing_vision": {
+        "mae": 0.8620916480013867,
+        "pearson": 0.7141317985968775
+      },
+      "random_0.1": {
+        "mae": 0.9658191467882419,
+        "pearson": 0.6400351043331752
+      },
+      "random_0.3": {
+        "mae": 1.0922245676669973,
+        "pearson": 0.5587566692613373
+      },
+      "random_0.5": {
+        "mae": 1.1973959897446607,
+        "pearson": 0.476051351420928
+      }
+    },
+    "bert_last2_gated": {
+      "complete": {
+        "mae": 0.8323208944396941,
+        "pearson": 0.7374819069802317
+      },
+      "missing_text": {
+        "mae": 1.4435127083559687,
+        "pearson": 0.23792478333754896
+      },
+      "missing_audio": {
+        "mae": 0.8337287936938665,
+        "pearson": 0.7363148106905061
+      },
+      "missing_vision": {
+        "mae": 0.8362191451405264,
+        "pearson": 0.7361557356056203
+      },
+      "random_0.1": {
+        "mae": 0.9376816950048084,
+        "pearson": 0.6613316305375425
+      },
+      "random_0.3": {
+        "mae": 1.0767825587130622,
+        "pearson": 0.5775964510658425
+      },
+      "random_0.5": {
+        "mae": 1.2091214202127878,
+        "pearson": 0.4815493830539979
+      }
+    },
+    "bert_last2_text": {
+      "complete": {
+        "mae": 0.8353520536981252,
+        "pearson": 0.738959488891104
+      },
+      "missing_text": {
+        "mae": null,
+        "pearson": null,
+        "reason": "only input absent; see training-median baseline"
+      },
+      "missing_audio": {
+        "mae": 0.8353520536981252,
+        "pearson": 0.738959488891104
+      },
+      "missing_vision": {
+        "mae": 0.8353520536981252,
+        "pearson": 0.738959488891104
+      },
+      "random_0.1": {
+        "mae": 0.9423281932500823,
+        "pearson": 0.6649532219988002
+      },
+      "random_0.3": {
+        "mae": 1.0717889226296966,
+        "pearson": 0.584168320060907
+      },
+      "random_0.5": {
+        "mae": 1.188512117293753,
+        "pearson": 0.4920385575769135
+      }
+    }
+  }
+}

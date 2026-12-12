@@ -1,0 +1,152 @@
+[
+  {
+    "epoch": 1,
+    "train_mae": 1.2999743048647112,
+    "valid_complete_mae": 1.3745191466819706,
+    "valid_complete_pearson": 0.2861240378986484
+  },
+  {
+    "epoch": 2,
+    "train_mae": 1.2344760384143698,
+    "valid_complete_mae": 1.2358414870056458,
+    "valid_complete_pearson": 0.5464704511299099
+  },
+  {
+    "epoch": 3,
+    "train_mae": 1.0639183603436033,
+    "valid_complete_mae": 1.0999777135174869,
+    "valid_complete_pearson": 0.6245790676914148
+  },
+  {
+    "epoch": 4,
+    "train_mae": 0.9641502923172582,
+    "valid_complete_mae": 1.0154425347728175,
+    "valid_complete_pearson": 0.6653719973650808
+  },
+  {
+    "epoch": 5,
+    "train_mae": 0.9242569376885705,
+    "valid_complete_mae": 0.9774585258557287,
+    "valid_complete_pearson": 0.6711773778365985
+  },
+  {
+    "epoch": 6,
+    "train_mae": 0.8910824283261165,
+    "valid_complete_mae": 0.9464842371203364,
+    "valid_complete_pearson": 0.6860974923375187
+  },
+  {
+    "epoch": 7,
+    "train_mae": 0.8937851916592441,
+    "valid_complete_mae": 0.9278844745227799,
+    "valid_complete_pearson": 0.6903495610995143
+  },
+  {
+    "epoch": 8,
+    "train_mae": 0.8861020645155714,
+    "valid_complete_mae": 0.9243217512769991,
+    "valid_complete_pearson": 0.6940364501474594
+  },
+  {
+    "epoch": 9,
+    "train_mae": 0.830305411158321,
+    "valid_complete_mae": 0.9391165193430592,
+    "valid_complete_pearson": 0.7022512086287198
+  },
+  {
+    "epoch": 10,
+    "train_mae": 0.7771718087968796,
+    "valid_complete_mae": 0.9137751172463446,
+    "valid_complete_pearson": 0.703201089729152
+  },
+  {
+    "epoch": 11,
+    "train_mae": 0.8020881761643003,
+    "valid_complete_mae": 0.8938236743512697,
+    "valid_complete_pearson": 0.7141308942682896
+  },
+  {
+    "epoch": 12,
+    "train_mae": 0.7402574270035247,
+    "valid_complete_mae": 0.8841053922965667,
+    "valid_complete_pearson": 0.7154730324908223
+  },
+  {
+    "epoch": 13,
+    "train_mae": 0.7273041520534647,
+    "valid_complete_mae": 0.9078156763614526,
+    "valid_complete_pearson": 0.7146231402059569
+  },
+  {
+    "epoch": 14,
+    "train_mae": 0.7220687859944094,
+    "valid_complete_mae": 0.8959382419763173,
+    "valid_complete_pearson": 0.7119888765472757
+  },
+  {
+    "epoch": 15,
+    "train_mae": 0.7009840400140976,
+    "valid_complete_mae": 0.907217734912207,
+    "valid_complete_pearson": 0.7017666176688842
+  },
+  {
+    "epoch": 16,
+    "train_mae": 0.7038610220373234,
+    "valid_complete_mae": 0.9242214200912474,
+    "valid_complete_pearson": 0.7108169771422118
+  },
+  {
+    "epoch": 17,
+    "train_mae": 0.6820490686135872,
+    "valid_complete_mae": 0.8818038740118063,
+    "valid_complete_pearson": 0.7305327114708855
+  },
+  {
+    "epoch": 18,
+    "train_mae": 0.6747679290509669,
+    "valid_complete_mae": 0.8533336945268525,
+    "valid_complete_pearson": 0.7291151854093256
+  },
+  {
+    "epoch": 19,
+    "train_mae": 0.6527744707799403,
+    "valid_complete_mae": 0.8744689305536612,
+    "valid_complete_pearson": 0.7326912317792512
+  },
+  {
+    "epoch": 20,
+    "train_mae": 0.646965761283105,
+    "valid_complete_mae": 0.8669767139650328,
+    "valid_complete_pearson": 0.7253368069016501
+  },
+  {
+    "epoch": 21,
+    "train_mae": 0.6174019839254866,
+    "valid_complete_mae": 0.8740810447018675,
+    "valid_complete_pearson": 0.7160112407990646
+  },
+  {
+    "epoch": 22,
+    "train_mae": 0.6208440327662916,
+    "valid_complete_mae": 0.8776524039432732,
+    "valid_complete_pearson": 0.723407717890007
+  },
+  {
+    "epoch": 23,
+    "train_mae": 0.6160548180341721,
+    "valid_complete_mae": 0.8865751165847852,
+    "valid_complete_pearson": 0.7067194053336381
+  },
+  {
+    "epoch": 24,
+    "train_mae": 0.6406117971998138,
+    "valid_complete_mae": 0.8664293660412189,
+    "valid_complete_pearson": 0.727137823682558
+  },
+  {
+    "epoch": 25,
+    "train_mae": 0.5846513983013103,
+    "valid_complete_mae": 0.8587950031846502,
+    "valid_complete_pearson": 0.7277238564719689
+  }
+]

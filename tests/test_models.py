@@ -93,3 +93,23 @@ def test_prior_rejects_invalid_label_scale():
         model.set_prior(float("nan"))
     with pytest.raises(ValueError, match="finite sentiment score"):
         model.set_prior(4.0)
+
+
+def test_late_score_fusion_learns_weights_and_ignores_missing_features():
+    model = build_model("late_score_fusion", DIMS, hidden_dim=12, dropout=0)
+    batch = features()
+    mask = torch.tensor([[1, 1, 1], [1, 0, 1], [0, 1, 0], [0, 0, 0]])
+    weights = model.attention_weights(batch, mask)
+    torch.testing.assert_close(weights[0], torch.tensor([0.6, 0.2, 0.2]))
+    torch.testing.assert_close(weights.sum(1), torch.tensor([1.0, 1.0, 1.0, 0.0]))
+    changed = {name: value.clone() for name, value in batch.items()}
+    for index, name in enumerate(MODALITIES):
+        changed[name][mask[:, index] == 0] = float("nan")
+    model.eval()
+    with torch.no_grad():
+        torch.testing.assert_close(model(batch, mask), model(changed, mask), rtol=0, atol=0)
+    model.train()
+    model(batch, mask).sum().backward()
+    assert model.weight_logits.grad is not None
+    assert torch.isfinite(model.weight_logits.grad).all()
+    assert model.weight_logits.grad.abs().sum() > 0
